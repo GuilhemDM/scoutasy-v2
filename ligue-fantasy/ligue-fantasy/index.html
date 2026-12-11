@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligue de hockey fantasy</title>
+<meta name="description" content="Statistiques de la ligue de hockey fantasy : classement, chance, tendances et bilan de la semaine.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1f3a'/><ellipse cx='16' cy='18' rx='10' ry='5' fill='%23111'/><ellipse cx='16' cy='15.5' rx='10' ry='5' fill='%23333'/><rect x='6' y='26' width='20' height='2' rx='1' fill='%23e63946'/></svg>">
+<script>
+  // Applique le thème mémorisé avant le premier rendu (évite un clignotement).
+  try { var t = localStorage.getItem('lf:theme'); if (t && t !== 'glace') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/vendor/plotly-cartesian.min.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><div style="padding:40px;font-family:sans-serif">Ce site a besoin de JavaScript pour s'afficher.</div></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

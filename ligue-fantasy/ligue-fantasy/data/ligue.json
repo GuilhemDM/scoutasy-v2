@@ -1,0 +1,99 @@
+{
+  "ligue": { "nom": "SCOUTASY V2", "saison": "2026-2027", "semaines": 24, "misAJour": "2026-12-07" },
+  "joueurs": [
+    { "nom": "Guilhem", "equipe": "Guilhem Manager International" },
+    { "nom": "Guillaume", "equipe": "GSP Intl. hockey agency Inc." },
+    { "nom": "Amélie", "equipe": "amééeEETTTLEBUUUUTT" },
+    { "nom": "Coco", "equipe": "COCO GROS KEKE" },
+    { "nom": "Gabriel", "equipe": "Macron Démission Hockey Club" },
+    { "nom": "Simone", "equipe": "Coach Sim et ses moun" },
+    { "nom": "Juliette", "equipe": "Juliette's devoted DAWGS" },
+    { "nom": "Florane", "equipe": "Floranus winning team" },
+    { "nom": "Romain", "equipe": "KENT TOUCH THIS CUP" },
+    { "nom": "Émile", "equipe": "The Dick Twisters" },
+    { "nom": "Annabelle", "equipe": "AnnaBANGER team" },
+    { "nom": "Mathieu", "equipe": "Lynx du Mont-Saint-Hilaire" }
+  ],
+  "semaines": [
+    { "semaine": 1, "matchs": [
+      { "equipes": ["Guilhem", "Guillaume"], "reel": [113.75, 88.30], "prevu": [105.62, 76.80] },
+      { "equipes": ["Romain", "Émile"], "reel": [100.80, 72.65], "prevu": [101.10, 71.04] },
+      { "equipes": ["Coco", "Amélie"], "reel": [79.25, 102.00], "prevu": [88.74, 100.27] },
+      { "equipes": ["Mathieu", "Juliette"], "reel": [121.25, 63.40], "prevu": [103.02, 80.63] },
+      { "equipes": ["Gabriel", "Florane"], "reel": [88.80, 94.85], "prevu": [87.67, 74.10] },
+      { "equipes": ["Annabelle", "Simone"], "reel": [80.55, 72.30], "prevu": [77.53, 87.13] }
+    ] },
+    { "semaine": 2, "matchs": [
+      { "equipes": ["Guilhem", "Émile"], "reel": [100.40, 117.60], "prevu": [117.61, 96.53] },
+      { "equipes": ["Romain", "Gabriel"], "reel": [103.30, 109.20], "prevu": [105.04, 110.87] },
+      { "equipes": ["Coco", "Guillaume"], "reel": [87.95, 76.50], "prevu": [95.01, 76.74] },
+      { "equipes": ["Mathieu", "Simone"], "reel": [102.45, 87.50], "prevu": [110.69, 89.54] },
+      { "equipes": ["Florane", "Juliette"], "reel": [72.20, 122.50], "prevu": [90.61, 109.29] },
+      { "equipes": ["Amélie", "Annabelle"], "reel": [131.65, 124.50], "prevu": [126.16, 109.75] }
+    ] },
+    { "semaine": 3, "matchs": [
+      { "equipes": ["Guilhem", "Romain"], "reel": [102.45, 117.60], "prevu": [100.53, 112.14] },
+      { "equipes": ["Coco", "Émile"], "reel": [101.25, 101.55], "prevu": [99.19, 95.51] },
+      { "equipes": ["Mathieu", "Amélie"], "reel": [109.30, 112.70], "prevu": [101.21, 125.28] },
+      { "equipes": ["Gabriel", "Juliette"], "reel": [114.00, 97.70], "prevu": [116.05, 95.57] },
+      { "equipes": ["Florane", "Simone"], "reel": [84.40, 158.80], "prevu": [87.93, 109.87] },
+      { "equipes": ["Guillaume", "Annabelle"], "reel": [66.15, 98.40], "prevu": [77.24, 95.95] }
+    ] },
+    { "semaine": 4, "matchs": [
+      { "equipes": ["Guilhem", "Coco"], "reel": [125.80, 103.40], "prevu": [141.36, 103.10] },
+      { "equipes": ["Romain", "Juliette"], "reel": [112.00, 117.25], "prevu": [119.58, 111.66] },
+      { "equipes": ["Mathieu", "Guillaume"], "reel": [113.85, 97.60], "prevu": [109.35, 99.80] },
+      { "equipes": ["Gabriel", "Simone"], "reel": [112.95, 101.15], "prevu": [117.59, 112.41] },
+      { "equipes": ["Florane", "Amélie"], "reel": [109.35, 106.45], "prevu": [101.92, 117.09] },
+      { "equipes": ["Émile", "Annabelle"], "reel": [118.95, 125.45], "prevu": [105.85, 131.98] }
+    ] },
+    { "semaine": 5, "matchs": [
+      { "equipes": ["Guilhem", "Annabelle"], "reel": [122.80, 86.35], "prevu": [114.59, 96.06] },
+      { "equipes": ["Romain", "Coco"], "reel": [103.60, 119.35], "prevu": [116.73, 132.06] },
+      { "equipes": ["Mathieu", "Émile"], "reel": [111.05, 104.30], "prevu": [105.86, 117.48] },
+      { "equipes": ["Gabriel", "Amélie"], "reel": [126.35, 126.60], "prevu": [111.04, 121.44] },
+      { "equipes": ["Florane", "Guillaume"], "reel": [81.60, 106.00], "prevu": [96.35, 100.24] },
+      { "equipes": ["Simone", "Juliette"], "reel": [111.40, 117.75], "prevu": [94.29, 114.39] }
+    ] },
+    { "semaine": 6, "matchs": [
+      { "equipes": ["Guilhem", "Mathieu"], "reel": [118.70, 139.80], "prevu": [129.70, 125.74] },
+      { "equipes": ["Romain", "Simone"], "reel": [121.95, 131.00], "prevu": [135.60, 121.03] },
+      { "equipes": ["Coco", "Annabelle"], "reel": [151.15, 122.45], "prevu": [153.62, 122.17] },
+      { "equipes": ["Gabriel", "Guillaume"], "reel": [135.10, 116.55], "prevu": [134.99, 102.67] },
+      { "equipes": ["Florane", "Émile"], "reel": [123.70, 125.05], "prevu": [114.12, 103.13] },
+      { "equipes": ["Amélie", "Juliette"], "reel": [123.50, 120.60], "prevu": [140.27, 121.41] }
+    ] },
+    { "semaine": 7, "matchs": [
+      { "equipes": ["Guilhem", "Florane"], "reel": [117.25, 68.40], "prevu": [132.76, 79.33] },
+      { "equipes": ["Romain", "Annabelle"], "reel": [85.80, 90.70], "prevu": [114.86, 100.45] },
+      { "equipes": ["Coco", "Mathieu"], "reel": [121.75, 122.15], "prevu": [121.44, 125.57] },
+      { "equipes": ["Gabriel", "Émile"], "reel": [110.10, 77.45], "prevu": [120.08, 95.90] },
+      { "equipes": ["Amélie", "Simone"], "reel": [131.25, 101.85], "prevu": [126.43, 94.00] },
+      { "equipes": ["Guillaume", "Juliette"], "reel": [89.90, 146.25], "prevu": [94.67, 131.92] }
+    ] },
+    { "semaine": 8, "matchs": [
+      { "equipes": ["Guilhem", "Gabriel"], "reel": [76.00, 140.75], "prevu": [92.88, 126.56] },
+      { "equipes": ["Romain", "Amélie"], "reel": [74.85, 106.10], "prevu": [79.10, 108.67] },
+      { "equipes": ["Coco", "Florane"], "reel": [101.75, 78.20], "prevu": [110.62, 87.65] },
+      { "equipes": ["Mathieu", "Annabelle"], "reel": [122.55, 100.60], "prevu": [129.42, 112.10] },
+      { "equipes": ["Guillaume", "Simone"], "reel": [79.55, 120.40], "prevu": [91.21, 106.45] },
+      { "equipes": ["Émile", "Juliette"], "reel": [119.70, 115.70], "prevu": [108.94, 111.46] }
+    ] },
+    { "semaine": 9, "matchs": [
+      { "equipes": ["Guilhem", "Juliette"], "reel": [98.70, 94.00], "prevu": [117.40, 111.61] },
+      { "equipes": ["Romain", "Mathieu"], "reel": [131.00, 89.50], "prevu": [128.58, 114.23] },
+      { "equipes": ["Coco", "Gabriel"], "reel": [90.95, 88.80], "prevu": [101.13, 110.41] },
+      { "equipes": ["Florane", "Annabelle"], "reel": [81.75, 84.40], "prevu": [94.09, 104.11] },
+      { "equipes": ["Amélie", "Guillaume"], "reel": [106.45, 101.75], "prevu": [120.62, 92.04] },
+      { "equipes": ["Émile", "Simone"], "reel": [92.55, 91.50], "prevu": [107.32, 109.73] }
+    ] },
+    { "semaine": 10, "matchs": [
+      { "equipes": ["Guilhem", "Simone"], "reel": [133.60, 140.80], "prevu": [141.51, 130.32] },
+      { "equipes": ["Romain", "Guillaume"], "reel": [133.50, 102.45], "prevu": [134.65, 104.57] },
+      { "equipes": ["Coco", "Juliette"], "reel": [93.90, 107.90], "prevu": [107.43, 110.77] },
+      { "equipes": ["Mathieu", "Florane"], "reel": [105.50, 81.95], "prevu": [123.67, 95.52] },
+      { "equipes": ["Gabriel", "Annabelle"], "reel": [121.65, 103.45], "prevu": [125.62, 108.58] },
+      { "equipes": ["Amélie", "Émile"], "reel": [133.75, 92.35], "prevu": [119.48, 105.51] }
+    ] }
+  ]
+}
