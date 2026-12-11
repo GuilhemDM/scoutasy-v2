@@ -9,7 +9,7 @@
      --mark                 : barres et marques sur fond clair
      --gain / --perte       : écarts positifs / négatifs (vert / rouge)
      --neutre               : point milieu des échelles divergentes
-     --s1..--s3             : joueurs mis en vedette dans les graphiques */
+     --s1..--s8             : joueurs mis en vedette (8 teintes ; 9 à 12 = mêmes teintes en pointillé) */
 :root {
   color-scheme: light;
 
@@ -40,6 +40,11 @@
   --s1: #257de0;
   --s2: #f47230;
   --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --s7: #6a4ce2;
+  --s8: #ec4647;
   --muted-line: #c9d3df;
 
   --shadow: 0 1px 0 rgba(13, 27, 42, .05), 0 14px 30px -20px rgba(11, 31, 58, .45);
@@ -133,6 +138,11 @@
   --s1: #338ced;
   --s2: #e76624;
   --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --s7: #9887ef;
+  --s8: #eb6263;
   --muted-line: #2c3b5c;
   --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 34px -22px rgba(0, 0, 0, .9);
 }
@@ -168,6 +178,11 @@
   --s1: #338ced;
   --s2: #e76624;
   --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --s7: #9887ef;
+  --s8: #eb6263;
   --muted-line: #342c4a;
   --shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 16px 34px -22px rgba(0, 0, 0, .95);
 }
@@ -293,6 +308,7 @@ footer.foot { max-width: 1200px; margin: 0 auto; padding: 0 22px 40px; color: va
 .pill.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .pill .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 .pill:disabled { opacity: .35; cursor: default; }
+.pill.dash { background: var(--surface) !important; border-width: 2px; border-style: dashed; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: none; padding: 6px 12px; font-size: 13px; color: var(--ink-soft); cursor: pointer; border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: 0; }

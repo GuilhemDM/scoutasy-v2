@@ -2,16 +2,22 @@ import { el, esc, panneau, comment, segment } from './ui.js';
 import { fmt } from './compute.js';
 import { dessiner, couleurs, echelleDivergente, echelleSequentielle } from './charts.js';
 
-const MAX_VEDETTES = 3;
+// vedettes : nom → case de couleur (0 à 11). La couleur suit le joueur : retirer
+// quelqu'un ne repeint pas les autres. Cases 0-7 = 8 teintes ; 8-11 = mêmes teintes en pointillé.
 const etat = { vedettes: null, courbe: 'rang', carte: 'ecart' };
+const TEINTES = 8;
+const estVedette = (nom) => etat.vedettes.has(nom);
+const caseDe = (nom) => etat.vedettes.get(nom);
+const couleurDe = (c, nom) => c.s[caseDe(nom) % TEINTES];
+const pointille = (nom) => caseDe(nom) >= TEINTES;
 
 export function rendre(hote, m) {
   hote.appendChild(
     el(`<div class="page-head"><div><h2>Tendances</h2>
-      <p>L'évolution semaine par semaine. Choisis jusqu'à trois joueurs à mettre en vedette : les autres restent en gris pour le contexte.</p></div></div>`)
+      <p>L'évolution semaine par semaine. Choisis les joueurs à mettre en vedette (de un à tous les 12) : les autres restent en gris pour le contexte.</p></div></div>`)
   );
   if (!m.numeros.length) return;
-  if (!etat.vedettes) etat.vedettes = [m.classement[0].nom];
+  if (!etat.vedettes) etat.vedettes = new Map(m.classement.slice(0, 3).map((j, i) => [j.nom, i]));
   const st = el(`<div class="stack"></div>`);
   const nuage = puissance(m);
   const evo = evolution(m, nuage.trace);
@@ -28,10 +34,11 @@ function selecteur(m, surChange) {
     const c = couleurs();
     n.innerHTML = m.classement
       .map((j) => {
-        const k = etat.vedettes.indexOf(j.nom);
-        const on = k >= 0;
-        return `<button type="button" class="pill${on ? ' on' : ''}" data-nom="${esc(j.nom)}"
-          ${on ? `style="background:${c.s[k]};border-color:${c.s[k]};color:#fff"` : ''}>${esc(j.nom)}</button>`;
+        const on = estVedette(j.nom);
+        const col = on ? couleurDe(c, j.nom) : '';
+        const dash = on && pointille(j.nom);
+        const style = !on ? '' : dash ? `style="border-color:${col};color:${col}"` : `style="background:${col};border-color:${col};color:#fff"`;
+        return `<button type="button" class="pill${on ? ' on' : ''}${dash ? ' dash' : ''}" data-nom="${esc(j.nom)}" ${style}>${esc(j.nom)}</button>`;
       })
       .join('');
   }
@@ -48,12 +55,16 @@ function selecteur(m, surChange) {
 }
 
 function basculer(nom) {
-  const i = etat.vedettes.indexOf(nom);
-  if (i >= 0) etat.vedettes.splice(i, 1);
-  else {
-    if (etat.vedettes.length >= MAX_VEDETTES) etat.vedettes.shift();
-    etat.vedettes.push(nom);
-  }
+  if (etat.vedettes.has(nom)) return etat.vedettes.delete(nom);
+  const prises = new Set(etat.vedettes.values());
+  let k = 0;
+  while (prises.has(k)) k++;
+  etat.vedettes.set(nom, k);
+}
+
+function toutSelectionner(m, tous) {
+  etat.vedettes.clear();
+  if (tous) m.classement.forEach((j, i) => etat.vedettes.set(j.nom, i));
 }
 
 // ------------------------------------------------------------------ courbes d'évolution
@@ -76,6 +87,16 @@ function evolution(m, apresChange = () => {}) {
   }));
   const lbl = el(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lbl">En vedette :</span></div>`);
   lbl.appendChild(sel);
+  const raccourcis = el(`<div class="pills"><button type="button" class="pill" data-tous="1">Tous</button><button type="button" class="pill" data-tous="0">Aucun</button></div>`);
+  raccourcis.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tous]');
+    if (!b) return;
+    toutSelectionner(m, b.dataset.tous === '1');
+    sel.rafraichir();
+    trace();
+    apresChange();
+  });
+  lbl.appendChild(raccourcis);
   ctrl.appendChild(lbl);
   p.appendChild(ctrl);
   const box = el(`<div class="body"><div class="chart tall"></div></div>`);
@@ -99,7 +120,7 @@ function evolution(m, apresChange = () => {}) {
     const fond = [];
     const devant = [];
     for (const j of m.classement) {
-      const k = etat.vedettes.indexOf(j.nom);
+      const vedette = estVedette(j.nom);
       const y = valeurs(j);
       const xs = j.parties.map((pp) => `S${pp.semaine}`);
       const hover =
@@ -108,29 +129,36 @@ function evolution(m, apresChange = () => {}) {
           : etat.courbe === 'points'
           ? '<b>%{fullData.name}</b> · %{x}<br>%{y:.2f} pts<extra></extra>'
           : '<b>%{fullData.name}</b> · %{x}<br>Chance cumulée : %{y:+.2f} V<extra></extra>';
-      if (k < 0) {
+      if (!vedette) {
         fond.push({ type: 'scatter', mode: 'lines', name: j.nom, x: xs, y, line: { color: c.muted, width: 1.5, shape: 'linear' }, hovertemplate: hover, showlegend: false });
       } else {
+        const col = couleurDe(c, j.nom);
+        const beaucoup = etat.vedettes.size > 6;
         devant.push({
           type: 'scatter',
-          mode: 'lines+markers+text',
+          mode: beaucoup ? 'lines+markers' : 'lines+markers+text',
           name: j.nom,
           x: xs,
           y,
-          line: { color: c.s[k], width: 3.5 },
-          marker: { size: 9, color: c.s[k], line: { color: c.surface, width: 2 } },
+          line: { color: col, width: beaucoup ? 2.5 : 3.5, dash: pointille(j.nom) ? 'dash' : 'solid' },
+          marker: { size: beaucoup ? 7 : 9, color: col, symbol: pointille(j.nom) ? 'diamond' : 'circle', line: { color: c.surface, width: 2 } },
           text: y.map((_, i) => (i === y.length - 1 ? `  ${j.nom}` : '')),
           textposition: 'middle right',
-          textfont: { color: c.s[k], size: 13, family: c.sans },
+          textfont: { color: col, size: 13, family: c.sans },
           cliponaxis: false,
           hovertemplate: hover,
-          showlegend: false,
+          showlegend: beaucoup,
         });
       }
     }
+    const legende = etat.vedettes.size > 6;
     const rang = etat.courbe === 'rang';
+    // Ordre de légende = ordre du classement ; vedettes tracées dans l'ordre des cases.
+    devant.sort((a, b) => caseDe(a.name) - caseDe(b.name));
     dessiner(noeud, [...fond, ...devant], {
-      margin: { l: 8, r: 90, t: 10, b: 30 },
+      margin: { l: 8, r: legende ? 8 : 90, t: 10, b: 30 },
+      showlegend: legende,
+      legend: { orientation: 'v', x: 1.01, y: 1, xanchor: 'left', font: { color: c.ink, size: 12 } },
       xaxis: { categoryorder: 'array', categoryarray: x, showgrid: false, range: [-0.3, x.length - 0.7] },
       yaxis: rang
         ? { autorange: 'reversed', dtick: 1, range: [12.5, 0.5], title: { text: 'Rang (1 = meilleur score)' } }
@@ -199,8 +227,9 @@ function puissance(m) {
           textfont: { color: c.ink, size: 12.5 },
           customdata: js.map((j) => [fmt.fiche(j), j.rangConstance]),
           marker: {
-            color: js.map((j) => (etat.vedettes.includes(j.nom) ? c.s[etat.vedettes.indexOf(j.nom)] : c.inkSoft)),
-            size: js.map((j) => (etat.vedettes.includes(j.nom) ? 17 : 12)),
+            color: js.map((j) => (estVedette(j.nom) ? couleurDe(c, j.nom) : c.inkSoft)),
+            size: js.map((j) => (estVedette(j.nom) ? 17 : 12)),
+            symbol: js.map((j) => (estVedette(j.nom) && pointille(j.nom) ? 'diamond' : 'circle')),
             line: { color: c.surface, width: 2 },
           },
           hovertemplate: '<b>%{text}</b> (%{customdata[0]})<br>Moyenne : %{x:.1f} pts/sem<br>Écart-type : %{y:.1f} pts · constance %{customdata[1]}e<extra></extra>',

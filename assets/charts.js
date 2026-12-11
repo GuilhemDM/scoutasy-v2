@@ -18,7 +18,7 @@ export function couleurs() {
     perte: v('--perte'),
     neutre: v('--neutre'),
     muted: v('--muted-line'),
-    s: [v('--s1'), v('--s2'), v('--s3')],
+    s: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => v(`--s${i}`)),
     sans: v('--sans'),
   };
 }
