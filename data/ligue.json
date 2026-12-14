@@ -1,5 +1,5 @@
 {
-  "ligue": { "nom": "SCOUTASY V2", "saison": "2026-2027", "semaines": 24, "misAJour": "2026-12-07" },
+  "ligue": { "nom": "Ligue de hockey fantasy", "saison": "2026-2027", "semaines": 24, "misAJour": "2026-12-14" },
   "joueurs": [
     { "nom": "Guilhem", "equipe": "Guilhem Manager International" },
     { "nom": "Guillaume", "equipe": "GSP Intl. hockey agency Inc." },
@@ -94,6 +94,14 @@
       { "equipes": ["Mathieu", "Florane"], "reel": [105.50, 81.95], "prevu": [123.67, 95.52] },
       { "equipes": ["Gabriel", "Annabelle"], "reel": [121.65, 103.45], "prevu": [125.62, 108.58] },
       { "equipes": ["Amélie", "Émile"], "reel": [133.75, 92.35], "prevu": [119.48, 105.51] }
+    ] },
+    { "semaine": 11, "matchs": [
+      { "equipes": ["Guilhem", "Amélie"], "reel": [114.85, 169.55], "prevu": [118.72, 150.18] },
+      { "equipes": ["Romain", "Florane"], "reel": [92.35, 113.45], "prevu": [93.00, 127.42] },
+      { "equipes": ["Coco", "Simone"], "reel": [123.70, 103.05], "prevu": [125.44, 98.25] },
+      { "equipes": ["Mathieu", "Gabriel"], "reel": [124.25, 101.00], "prevu": [119.51, 124.94] },
+      { "equipes": ["Guillaume", "Émile"], "reel": [88.90, 68.75], "prevu": [100.68, 72.62] },
+      { "equipes": ["Annabelle", "Juliette"], "reel": [120.70, 102.85], "prevu": [110.64, 116.88] }
     ] }
   ]
 }
